@@ -1,0 +1,12 @@
+{
+  "name": "quality-management",
+  "version": "1.0.0",
+  "description": "质量管理相关云函数",
+  "main": "index.js",
+  "dependencies": {
+    "jsonwebtoken": "^9.0.0",
+    "xlsx": "^0.18.5"
+  },
+  "author": "",
+  "license": "ISC"
+}

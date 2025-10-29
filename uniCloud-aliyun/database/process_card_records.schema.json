@@ -1,0 +1,316 @@
+{
+  "bsonType": "object",
+  "required": ["card_number", "material_code", "borrower", "borrow_time", "record_type"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "card_number": {
+      "bsonType": "string",
+      "title": "工艺卡号",
+      "description": "工艺卡编号",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "工艺卡号不能为空",
+        "minLength": "工艺卡号不能为空",
+        "maxLength": "工艺卡号长度不能超过50位"
+      }
+    },
+    "material_code": {
+      "bsonType": "string",
+      "title": "物料号",
+      "description": "关联的物料编码",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "物料号不能为空",
+        "minLength": "物料号不能为空",
+        "maxLength": "物料号长度不能超过50位"
+      }
+    },
+    "material_name": {
+      "bsonType": "string",
+      "title": "物料名称",
+      "description": "物料名称",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "物料名称长度不能超过100位"
+      }
+    },
+    "borrower": {
+      "bsonType": "string",
+      "title": "借用人",
+      "description": "工艺卡借用人姓名",
+      "minLength": 1,
+      "maxLength": 20,
+      "errorMessage": {
+        "required": "借用人不能为空",
+        "minLength": "借用人不能为空",
+        "maxLength": "借用人姓名长度不能超过20位"
+      }
+    },
+    "borrower_id": {
+      "bsonType": "string",
+      "title": "借用人ID",
+      "description": "借用人工号或ID",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "借用人ID长度不能超过20位"
+      }
+    },
+    "department": {
+      "bsonType": "string",
+      "title": "部门",
+      "description": "借用人所属部门",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "部门名称长度不能超过50位"
+      }
+    },
+    "borrow_time": {
+      "bsonType": "timestamp",
+      "title": "借出时间",
+      "description": "工艺卡借出时间",
+      "errorMessage": {
+        "required": "借出时间不能为空"
+      }
+    },
+    "expected_return_time": {
+      "bsonType": "timestamp",
+      "title": "预计归还时间",
+      "description": "预计归还时间"
+    },
+    "return_time": {
+      "bsonType": "timestamp",
+      "title": "实际归还时间",
+      "description": "工艺卡实际归还时间"
+    },
+    "returner": {
+      "bsonType": "string",
+      "title": "归还人",
+      "description": "工艺卡归还人姓名",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "归还人姓名长度不能超过20位"
+      }
+    },
+    "returner_id": {
+      "bsonType": "string",
+      "title": "归还人ID",
+      "description": "归还人工号或ID",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "归还人ID长度不能超过20位"
+      }
+    },
+    "record_type": {
+      "bsonType": "string",
+      "title": "记录类型",
+      "description": "记录类型：借出、归还",
+      "enum": ["借出", "归还"],
+      "errorMessage": {
+        "required": "记录类型不能为空",
+        "enum": "记录类型必须是借出或归还"
+      }
+    },
+    "status": {
+      "bsonType": "string",
+      "title": "状态",
+      "description": "工艺卡状态",
+      "enum": ["已借出", "已归还", "逾期", "丢失"],
+      "default": "已借出",
+      "errorMessage": {
+        "enum": "状态必须是已借出、已归还、逾期或丢失之一"
+      }
+    },
+    "purpose": {
+      "bsonType": "string",
+      "title": "借用目的",
+      "description": "工艺卡借用目的",
+      "maxLength": 200,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "借用目的长度不能超过200位"
+      }
+    },
+    "process_step": {
+      "bsonType": "string",
+      "title": "工艺步骤",
+      "description": "当前工艺步骤",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "工艺步骤长度不能超过100位"
+      }
+    },
+    "quantity": {
+      "bsonType": "double",
+      "title": "数量",
+      "description": "物料数量",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "数量不能为负数"
+      }
+    },
+    "unit": {
+      "bsonType": "string",
+      "title": "单位",
+      "description": "数量单位",
+      "maxLength": 10,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "单位长度不能超过10位"
+      }
+    },
+    "remarks": {
+      "bsonType": "string",
+      "title": "备注",
+      "description": "借还备注信息",
+      "maxLength": 500,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "备注长度不能超过500位"
+      }
+    },
+    "operator": {
+      "bsonType": "string",
+      "title": "操作员",
+      "description": "记录操作员",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "操作员姓名长度不能超过20位"
+      }
+    },
+    "operator_id": {
+      "bsonType": "string",
+      "title": "操作员ID",
+      "description": "记录操作员ID",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "操作员ID长度不能超过20位"
+      }
+    },
+    "approval_status": {
+      "bsonType": "string",
+      "title": "审批状态",
+      "description": "借用审批状态",
+      "enum": ["待审批", "已审批", "已拒绝"],
+      "default": "已审批",
+      "errorMessage": {
+        "enum": "审批状态必须是待审批、已审批或已拒绝之一"
+      }
+    },
+    "approver": {
+      "bsonType": "string",
+      "title": "审批人",
+      "description": "审批人姓名",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "审批人姓名长度不能超过20位"
+      }
+    },
+    "approval_time": {
+      "bsonType": "timestamp",
+      "title": "审批时间",
+      "description": "审批时间"
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "description": "记录创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "title": "更新时间",
+      "description": "记录更新时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "is_deleted": {
+      "bsonType": "int",
+      "title": "删除标记",
+      "description": "记录删除标记：0-正常，1-删除",
+      "enum": [0, 1],
+      "default": 0,
+      "errorMessage": {
+        "enum": "删除标记必须是0或1"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "IndexName": "card_number",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "card_number",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "material_code",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_code",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "borrower",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "borrower",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "borrow_time",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "borrow_time",
+            "Direction": "-1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "status",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "status",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    }
+  ]
+}

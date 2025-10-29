@@ -1,0 +1,321 @@
+{
+  "bsonType": "object",
+  "required": ["material_code", "material_name"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "material_code": {
+      "bsonType": "string",
+      "title": "物料号",
+      "description": "物料编码，唯一标识",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "物料号不能为空",
+        "minLength": "物料号不能为空",
+        "maxLength": "物料号长度不能超过50位"
+      }
+    },
+    "material_name": {
+      "bsonType": "string",
+      "title": "物料名称",
+      "description": "物料名称",
+      "minLength": 1,
+      "maxLength": 100,
+      "errorMessage": {
+        "required": "物料名称不能为空",
+        "minLength": "物料名称不能为空",
+        "maxLength": "物料名称长度不能超过100位"
+      }
+    },
+    "material_type": {
+      "bsonType": "string",
+      "title": "物料类型",
+      "description": "物料分类",
+      "enum": ["原材料", "半成品", "成品", "辅料", "包装材料", "工具", "其他"],
+      "default": "其他",
+      "errorMessage": {
+        "enum": "物料类型必须是原材料、半成品、成品、辅料、包装材料、工具或其他之一"
+      }
+    },
+    "category": {
+      "bsonType": "string",
+      "title": "物料分类",
+      "description": "物料详细分类",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "物料分类长度不能超过50位"
+      }
+    },
+    "specification": {
+      "bsonType": "string",
+      "title": "规格型号",
+      "description": "物料规格型号",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "规格型号长度不能超过100位"
+      }
+    },
+    "unit": {
+      "bsonType": "string",
+      "title": "基本单位",
+      "description": "物料基本计量单位",
+      "enum": ["kg", "g", "t", "个", "件", "箱", "包", "米", "升", "毫升"],
+      "default": "kg",
+      "errorMessage": {
+        "enum": "单位必须是kg、g、t、个、件、箱、包、米、升或毫升之一"
+      }
+    },
+    "standard_weight": {
+      "bsonType": "double",
+      "title": "标准重量",
+      "description": "物料标准重量（kg）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "标准重量不能为负数"
+      }
+    },
+    "density": {
+      "bsonType": "double",
+      "title": "密度",
+      "description": "物料密度（g/cm³）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "密度不能为负数"
+      }
+    },
+    "supplier": {
+      "bsonType": "string",
+      "title": "供应商",
+      "description": "主要供应商",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "供应商名称长度不能超过100位"
+      }
+    },
+    "supplier_code": {
+      "bsonType": "string",
+      "title": "供应商编码",
+      "description": "供应商编码",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "供应商编码长度不能超过50位"
+      }
+    },
+    "safety_stock": {
+      "bsonType": "double",
+      "title": "安全库存",
+      "description": "安全库存数量",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "安全库存不能为负数"
+      }
+    },
+    "max_stock": {
+      "bsonType": "double",
+      "title": "最大库存",
+      "description": "最大库存数量",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "最大库存不能为负数"
+      }
+    },
+    "storage_conditions": {
+      "bsonType": "string",
+      "title": "存储条件",
+      "description": "物料存储条件要求",
+      "maxLength": 200,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "存储条件长度不能超过200位"
+      }
+    },
+    "shelf_life": {
+      "bsonType": "int",
+      "title": "保质期",
+      "description": "保质期（天）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "保质期不能为负数"
+      }
+    },
+    "quality_standard": {
+      "bsonType": "string",
+      "title": "质量标准",
+      "description": "质量检验标准",
+      "maxLength": 200,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "质量标准长度不能超过200位"
+      }
+    },
+    "inspection_required": {
+      "bsonType": "bool",
+      "title": "是否需要检验",
+      "description": "入库是否需要质量检验",
+      "default": true
+    },
+    "dangerous_goods": {
+      "bsonType": "bool",
+      "title": "是否危险品",
+      "description": "是否为危险化学品",
+      "default": false
+    },
+    "price": {
+      "bsonType": "double",
+      "title": "参考价格",
+      "description": "物料参考价格",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "价格不能为负数"
+      }
+    },
+    "currency": {
+      "bsonType": "string",
+      "title": "货币单位",
+      "description": "价格货币单位",
+      "enum": ["CNY", "USD", "EUR", "JPY"],
+      "default": "CNY",
+      "errorMessage": {
+        "enum": "货币单位必须是CNY、USD、EUR或JPY之一"
+      }
+    },
+    "barcode": {
+      "bsonType": "string",
+      "title": "条形码",
+      "description": "物料条形码",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "条形码长度不能超过50位"
+      }
+    },
+    "qr_code": {
+      "bsonType": "string",
+      "title": "二维码",
+      "description": "物料二维码",
+      "maxLength": 200,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "二维码长度不能超过200位"
+      }
+    },
+    "remarks": {
+      "bsonType": "string",
+      "title": "备注",
+      "description": "物料备注信息",
+      "maxLength": 500,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "备注长度不能超过500位"
+      }
+    },
+    "status": {
+      "bsonType": "string",
+      "title": "状态",
+      "description": "物料状态",
+      "enum": ["正常", "停用", "淘汰"],
+      "default": "正常",
+      "errorMessage": {
+        "enum": "状态必须是正常、停用或淘汰之一"
+      }
+    },
+    "creator": {
+      "bsonType": "string",
+      "title": "创建人",
+      "description": "记录创建人",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "创建人姓名长度不能超过20位"
+      }
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "description": "记录创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "title": "更新时间",
+      "description": "记录更新时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "is_deleted": {
+      "bsonType": "int",
+      "title": "删除标记",
+      "description": "记录删除标记：0-正常，1-删除",
+      "enum": [0, 1],
+      "default": 0,
+      "errorMessage": {
+        "enum": "删除标记必须是0或1"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "IndexName": "material_code",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_code",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": true
+      }
+    },
+    {
+      "IndexName": "material_name",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_name",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "material_type",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_type",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "status",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "status",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    }
+  ]
+}

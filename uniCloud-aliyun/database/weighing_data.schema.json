@@ -1,0 +1,262 @@
+{
+  "bsonType": "object",
+  "required": ["material_code", "weight", "operator", "weighing_time"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "material_code": {
+      "bsonType": "string",
+      "title": "物料号",
+      "description": "物料编码",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "物料号不能为空",
+        "minLength": "物料号不能为空",
+        "maxLength": "物料号长度不能超过50位"
+      }
+    },
+    "material_name": {
+      "bsonType": "string",
+      "title": "物料名称",
+      "description": "物料名称",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "物料名称长度不能超过100位"
+      }
+    },
+    "weight": {
+      "bsonType": "double",
+      "title": "重量",
+      "description": "称重重量（单位：kg）",
+      "minimum": 0,
+      "errorMessage": {
+        "required": "重量不能为空",
+        "minimum": "重量不能为负数"
+      }
+    },
+    "unit": {
+      "bsonType": "string",
+      "title": "单位",
+      "description": "重量单位",
+      "enum": ["kg", "g", "t"],
+      "default": "kg",
+      "errorMessage": {
+        "enum": "单位必须是kg、g或t之一"
+      }
+    },
+    "operator": {
+      "bsonType": "string",
+      "title": "操作员",
+      "description": "称重操作员姓名",
+      "minLength": 1,
+      "maxLength": 20,
+      "errorMessage": {
+        "required": "操作员不能为空",
+        "minLength": "操作员不能为空",
+        "maxLength": "操作员姓名长度不能超过20位"
+      }
+    },
+    "operator_id": {
+      "bsonType": "string",
+      "title": "操作员ID",
+      "description": "操作员工号或ID",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "操作员ID长度不能超过20位"
+      }
+    },
+    "weighing_time": {
+      "bsonType": "timestamp",
+      "title": "称重时间",
+      "description": "称重操作时间",
+      "errorMessage": {
+        "required": "称重时间不能为空"
+      }
+    },
+    "batch_number": {
+      "bsonType": "string",
+      "title": "批次号",
+      "description": "物料批次号",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "批次号长度不能超过50位"
+      }
+    },
+    "process_card_id": {
+      "bsonType": "string",
+      "title": "工艺卡ID",
+      "description": "关联的工艺卡ID",
+      "default": ""
+    },
+    "weighing_type": {
+      "bsonType": "string",
+      "title": "称重类型",
+      "description": "称重类型：入库、出库、盘点等",
+      "enum": ["入库", "出库", "盘点", "调拨", "其他"],
+      "default": "其他",
+      "errorMessage": {
+        "enum": "称重类型必须是入库、出库、盘点、调拨或其他之一"
+      }
+    },
+    "warehouse": {
+      "bsonType": "string",
+      "title": "仓库",
+      "description": "仓库位置",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "仓库名称长度不能超过50位"
+      }
+    },
+    "location": {
+      "bsonType": "string",
+      "title": "库位",
+      "description": "具体库位",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "库位长度不能超过50位"
+      }
+    },
+    "remarks": {
+      "bsonType": "string",
+      "title": "备注",
+      "description": "称重备注信息",
+      "maxLength": 500,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "备注长度不能超过500位"
+      }
+    },
+    "quality_status": {
+      "bsonType": "string",
+      "title": "质量状态",
+      "description": "物料质量状态",
+      "enum": ["合格", "不合格", "待检", "免检"],
+      "default": "待检",
+      "errorMessage": {
+        "enum": "质量状态必须是合格、不合格、待检或免检之一"
+      }
+    },
+    "inspector": {
+      "bsonType": "string",
+      "title": "检验员",
+      "description": "质量检验员姓名",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "检验员姓名长度不能超过20位"
+      }
+    },
+    "inspection_time": {
+      "bsonType": "timestamp",
+      "title": "检验时间",
+      "description": "质量检验时间"
+    },
+    "device_id": {
+      "bsonType": "string",
+      "title": "设备ID",
+      "description": "称重设备编号",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "设备ID长度不能超过50位"
+      }
+    },
+    "temperature": {
+      "bsonType": "double",
+      "title": "温度",
+      "description": "称重时环境温度（℃）",
+      "minimum": -50,
+      "maximum": 100
+    },
+    "humidity": {
+      "bsonType": "double",
+      "title": "湿度",
+      "description": "称重时环境湿度（%）",
+      "minimum": 0,
+      "maximum": 100
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "description": "记录创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "title": "更新时间",
+      "description": "记录更新时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "status": {
+      "bsonType": "int",
+      "title": "状态",
+      "description": "记录状态：0-删除，1-正常",
+      "enum": [0, 1],
+      "default": 1,
+      "errorMessage": {
+        "enum": "状态必须是0或1"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "IndexName": "material_code",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_code",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "operator",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "operator",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "weighing_time",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "weighing_time",
+            "Direction": "-1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "process_card_id",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "process_card_id",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    }
+  ]
+}

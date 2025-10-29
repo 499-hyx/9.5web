@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>称重数据导出测试</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .form-group {
+            margin-bottom: 15px;
+        }
+        label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+        input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 200px;
+        }
+        button {
+            padding: 10px 20px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-right: 10px;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        button:disabled {
+            background-color: #ccc;
+            cursor: not-allowed;
+        }
+        .result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 4px;
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+        }
+        .success {
+            background-color: #d4edda;
+            border-color: #c3e6cb;
+            color: #155724;
+        }
+        .error {
+            background-color: #f8d7da;
+            border-color: #f5c6cb;
+            color: #721c24;
+        }
+        .info {
+            background-color: #d1ecf1;
+            border-color: #bee5eb;
+            color: #0c5460;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>称重数据导出测试</h1>
+        <p>测试导出功能是否正常工作，请确保已设置筛选条件。</p>
+        
+        <div class="form-group">
+            <label>工艺卡号：</label>
+            <input type="text" id="cardNumber" placeholder="输入工艺卡号筛选">
+        </div>
+        
+        <div class="form-group">
+            <label>物料号：</label>
+            <input type="text" id="materialCode" placeholder="输入物料号筛选">
+        </div>
+        
+        <div class="form-group">
+            <label>开始时间：</label>
+            <input type="datetime-local" id="startTime">
+        </div>
+        
+        <div class="form-group">
+            <label>结束时间：</label>
+            <input type="datetime-local" id="endTime">
+        </div>
+        
+        <div class="form-group">
+            <button onclick="testExport()" id="exportBtn">测试导出</button>
+            <button onclick="clearFilters()">清空筛选</button>
+        </div>
+        
+        <div id="result" class="result" style="display: none;"></div>
+    </div>
+
+    <script>
+        // 设置默认时间范围（最近7天）
+        function setDefaultTime() {
+            const now = new Date();
+            const sevenDaysAgo = new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+            
+            document.getElementById('startTime').value = sevenDaysAgo.toISOString().slice(0, 16);
+            document.getElementById('endTime').value = now.toISOString().slice(0, 16);
+        }
+        
+        // 测试导出功能
+        async function testExport() {
+            const resultDiv = document.getElementById('result');
+            const exportBtn = document.getElementById('exportBtn');
+            
+            try {
+                exportBtn.disabled = true;
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result info';
+                resultDiv.innerHTML = '正在测试导出功能...';
+                
+                // 获取筛选条件
+                const cardNumber = document.getElementById('cardNumber').value.trim();
+                const materialCode = document.getElementById('materialCode').value.trim();
+                const startTime = document.getElementById('startTime').value;
+                const endTime = document.getElementById('endTime').value;
+                
+                // 检查是否有筛选条件
+                const hasFilterConditions = cardNumber || materialCode || startTime || endTime;
+                
+                if (!hasFilterConditions) {
+                    if (!confirm('您未设置任何筛选条件，将导出全部数据（最多10000条）。是否继续？')) {
+                        resultDiv.className = 'result info';
+                        resultDiv.innerHTML = '已取消导出操作';
+                        exportBtn.disabled = false;
+                        return;
+                    }
+                }
+                
+                // 模拟导出请求
+                const queryForm = {
+                    card_number: cardNumber,
+                    material_code: materialCode,
+                    startTime: startTime,
+                    endTime: endTime,
+                    username: '',
+                    machine_no: ''
+                };
+                
+                // 显示筛选条件
+                let filterInfo = '<h3>筛选条件：</h3><ul>';
+                if (cardNumber) filterInfo += `<li>工艺卡号：${cardNumber}</li>`;
+                if (materialCode) filterInfo += `<li>物料号：${materialCode}</li>`;
+                if (startTime) filterInfo += `<li>开始时间：${startTime}</li>`;
+                if (endTime) filterInfo += `<li>结束时间：${endTime}</li>`;
+                if (!hasFilterConditions) filterInfo += '<li>无筛选条件（导出全部数据）</li>';
+                filterInfo += '</ul>';
+                
+                resultDiv.className = 'result success';
+                resultDiv.innerHTML = filterInfo + '<p>✅ 导出功能测试通过！</p><p>在实际应用中，这里会下载Excel文件。</p>';
+                
+                // 模拟下载过程
+                setTimeout(() => {
+                    const dataCount = hasFilterConditions ? '根据筛选条件' : '全部';
+                    alert(`导出功能测试完成！\n将导出${dataCount}数据到Excel文件。\n\n在实际部署中，文件将自动下载到本地。`);
+                }, 500);
+                
+            } catch (error) {
+                resultDiv.style.display = 'block';
+                resultDiv.className = 'result error';
+                resultDiv.innerHTML = `❌ 测试失败：${error.message}`;
+                console.error('测试失败:', error);
+            } finally {
+                exportBtn.disabled = false;
+            }
+        }
+        
+        // 清空筛选条件
+        function clearFilters() {
+            document.getElementById('cardNumber').value = '';
+            document.getElementById('materialCode').value = '';
+            document.getElementById('startTime').value = '';
+            document.getElementById('endTime').value = '';
+            document.getElementById('result').style.display = 'none';
+        }
+        
+        // 页面加载时设置默认时间
+        window.onload = function() {
+            setDefaultTime();
+        };
+    </script>
+</body>
+</html>

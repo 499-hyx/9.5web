@@ -1,0 +1,293 @@
+{
+  "bsonType": "object",
+  "required": ["card_number", "customer", "material_code", "product_density"],
+  "properties": {
+    "_id": {
+      "description": "ID，系统自动生成"
+    },
+    "card_number": {
+      "bsonType": "string",
+      "title": "工艺卡编号",
+      "description": "工艺卡唯一编号",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "工艺卡编号不能为空",
+        "minLength": "工艺卡编号不能为空",
+        "maxLength": "工艺卡编号长度不能超过50位"
+      }
+    },
+    "customer": {
+      "bsonType": "string",
+      "title": "客户或事业部",
+      "description": "客户名称或事业部名称",
+      "minLength": 1,
+      "maxLength": 100,
+      "errorMessage": {
+        "required": "客户或事业部不能为空",
+        "minLength": "客户或事业部不能为空",
+        "maxLength": "客户或事业部名称长度不能超过100位"
+      }
+    },
+    "material_code": {
+      "bsonType": "string",
+      "title": "物料号",
+      "description": "物料编码",
+      "minLength": 1,
+      "maxLength": 50,
+      "errorMessage": {
+        "required": "物料号不能为空",
+        "minLength": "物料号不能为空",
+        "maxLength": "物料号长度不能超过50位"
+      }
+    },
+    "product_density": {
+      "bsonType": "double",
+      "title": "产品密度",
+      "description": "产品密度（g/cm³）",
+      "minimum": 0,
+      "errorMessage": {
+        "required": "产品密度不能为空",
+        "minimum": "产品密度不能为负数"
+      }
+    },
+    "moisture_content": {
+      "bsonType": "double",
+      "title": "含水率",
+      "description": "产品含水率（%）",
+      "minimum": 0,
+      "maximum": 100,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "含水率不能为负数",
+        "maximum": "含水率不能超过100%"
+      }
+    },
+    "inspection_cavity": {
+      "bsonType": "string",
+      "title": "检验型腔",
+      "description": "检验型腔规格",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "检验型腔长度不能超过50位"
+      }
+    },
+    "standard_weight": {
+      "bsonType": "double",
+      "title": "产品标重",
+      "description": "产品标准重量（g）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "产品标重不能为负数"
+      }
+    },
+    "weight_lower_limit": {
+      "bsonType": "double",
+      "title": "产品下限",
+      "description": "产品重量下限（g）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "产品下限不能为负数"
+      }
+    },
+    "mold_gap": {
+      "bsonType": "double",
+      "title": "对应模缝",
+      "description": "对应模缝（g）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "对应模缝不能为负数"
+      }
+    },
+    "wet_weight_lower_limit": {
+      "bsonType": "double",
+      "title": "湿重范围",
+      "description": "湿重范围（g）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "湿重范围不能为负数"
+      }
+    },
+    "weighing_time": {
+      "bsonType": "timestamp",
+      "title": "称重时间",
+      "description": "称重操作时间"
+    },
+    "actual_weight": {
+      "bsonType": "double",
+      "title": "实测重量",
+      "description": "实际测量重量（g）",
+      "minimum": 0,
+      "default": 0,
+      "errorMessage": {
+        "minimum": "实测重量不能为负数"
+      }
+    },
+    "product_name": {
+      "bsonType": "string",
+      "title": "产品名称",
+      "description": "产品名称",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "产品名称长度不能超过100位"
+      }
+    },
+    "specification": {
+      "bsonType": "string",
+      "title": "规格型号",
+      "description": "产品规格型号",
+      "maxLength": 100,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "规格型号长度不能超过100位"
+      }
+    },
+    "batch_number": {
+      "bsonType": "string",
+      "title": "批次号",
+      "description": "生产批次号",
+      "maxLength": 50,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "批次号长度不能超过50位"
+      }
+    },
+    "production_date": {
+      "bsonType": "timestamp",
+      "title": "生产日期",
+      "description": "产品生产日期"
+    },
+    "operator": {
+      "bsonType": "string",
+      "title": "操作员",
+      "description": "称重操作员",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "操作员姓名长度不能超过20位"
+      }
+    },
+    "quality_status": {
+      "bsonType": "string",
+      "title": "质量状态",
+      "description": "产品质量状态",
+      "enum": ["合格", "不合格", "待检", "免检"],
+      "default": "待检",
+      "errorMessage": {
+        "enum": "质量状态必须是合格、不合格、待检或免检之一"
+      }
+    },
+    "remarks": {
+      "bsonType": "string",
+      "title": "备注",
+      "description": "备注信息",
+      "maxLength": 500,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "备注长度不能超过500位"
+      }
+    },
+    "status": {
+      "bsonType": "string",
+      "title": "工艺卡状态",
+      "description": "工艺卡当前状态",
+      "enum": ["待生产", "生产中", "已完成", "已暂停", "已取消"],
+      "default": "待生产",
+      "errorMessage": {
+        "enum": "状态必须是待生产、生产中、已完成、已暂停或已取消之一"
+      }
+    },
+    "creator": {
+      "bsonType": "string",
+      "title": "创建人",
+      "description": "工艺卡创建人",
+      "maxLength": 20,
+      "default": "",
+      "errorMessage": {
+        "maxLength": "创建人姓名长度不能超过20位"
+      }
+    },
+    "create_time": {
+      "bsonType": "timestamp",
+      "title": "创建时间",
+      "description": "工艺卡创建时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "update_time": {
+      "bsonType": "timestamp",
+      "title": "更新时间",
+      "description": "工艺卡更新时间",
+      "forceDefaultValue": {
+        "$env": "now"
+      }
+    },
+    "is_deleted": {
+      "bsonType": "int",
+      "title": "删除标记",
+      "description": "记录删除标记：0-正常，1-删除",
+      "enum": [0, 1],
+      "default": 0,
+      "errorMessage": {
+        "enum": "删除标记必须是0或1"
+      }
+    }
+  },
+  "indexes": [
+    {
+      "IndexName": "card_number",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "card_number",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": true
+      }
+    },
+    {
+      "IndexName": "material_code",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "material_code",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "customer",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "customer",
+            "Direction": "1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    },
+    {
+      "IndexName": "create_time",
+      "MgoKeySchema": {
+        "MgoIndexKeys": [
+          {
+            "Name": "create_time",
+            "Direction": "-1"
+          }
+        ],
+        "MgoIsUnique": false
+      }
+    }
+  ]
+}

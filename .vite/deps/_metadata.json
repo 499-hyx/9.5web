@@ -1,0 +1,13 @@
+{
+  "hash": "fee48c68",
+  "browserHash": "f156ff06",
+  "optimized": {
+    "xlsx": {
+      "src": "../../node_modules/xlsx/xlsx.mjs",
+      "file": "xlsx.js",
+      "fileHash": "d385e05a",
+      "needsInterop": false
+    }
+  },
+  "chunks": {}
+}
